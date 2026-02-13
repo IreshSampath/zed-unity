@@ -87,8 +87,8 @@ public class Bunny : MonoBehaviour
         GetComponent<Rigidbody>().linearDamping = 0f;
         GetComponent<Rigidbody>().angularDamping = 0.5f;
 #else
-        GetComponent<Rigidbody>().drag = 0f;
-        GetComponent<Rigidbody>().angularDrag = 0.5f;
+        GetComponent<Rigidbody>().linearDamping = 0f;
+        GetComponent<Rigidbody>().angularDamping = 0.5f;
 #endif
 
         StartCoroutine(HitDelay(hit));
@@ -136,8 +136,8 @@ public class Bunny : MonoBehaviour
             Vector3 predictedPos = centerpoint.position + (rb.linearVelocity * (Time.deltaTime * 2.5f));
             transform.rotation = Quaternion.LookRotation(rb.linearVelocity.normalized);
 #else
-            Vector3 predictedPos = centerpoint.position + (rb.velocity * (Time.deltaTime * 2.5f));
-            transform.rotation = Quaternion.LookRotation(rb.velocity.normalized);
+            Vector3 predictedPos = centerpoint.position + (rb.linearVelocity * (Time.deltaTime * 2.5f));
+            transform.rotation = Quaternion.LookRotation(rb.linearVelocity.normalized);
 #endif
 
             //Collision check with the real world at that next position.
@@ -158,7 +158,7 @@ public class Bunny : MonoBehaviour
 #if UNITY_6_OR_NEWER
                         rb.linearVelocity = Vector3.Reflect(rb.linearVelocity / 2, transform.forward); //Bounce off the surface we hit 
 #else
-                        rb.velocity = Vector3.Reflect(rb.velocity / 2, transform.forward); //Bounce off the surface we hit
+                        rb.linearVelocity = Vector3.Reflect(rb.linearVelocity / 2, transform.forward); //Bounce off the surface we hit
 #endif
                     }
 

@@ -90,8 +90,8 @@ public class BellyMenu : MonoBehaviour
                 _rb.linearVelocity *= 0.9f;
                 if (_rb.linearVelocity.magnitude < 0.05f) _rb.linearVelocity = Vector3.zero;
 #else
-                _rb.velocity *= 0.9f;
-                if (_rb.velocity.magnitude < 0.05f) _rb.velocity = Vector3.zero;
+                _rb.linearVelocity *= 0.9f;
+                if (_rb.linearVelocity.magnitude < 0.05f) _rb.linearVelocity = Vector3.zero;
 #endif
             }
         }

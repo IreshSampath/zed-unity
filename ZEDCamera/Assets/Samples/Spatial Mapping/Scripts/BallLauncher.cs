@@ -178,4 +178,4 @@ public class BallLauncher : MonoBehaviour
         Debug.LogWarning("The BallLauncher script requires the Legacy Input Manager to be enabled in Project Settings > Player > Other Settings > Active Input Handling.");
 #endif
     }
-}
+
